@@ -3,7 +3,10 @@ require "./libui.cr"
 module UI
   VERSION = {{ `shards version`.stringify }}
 
-  alias AnyControl = Window | Box | Label | Menu | Entry
+  alias AnyControl = Window | Box | Label | Menu | Entry | Button | CheckBox | Group | Tab |
+                    Spinbox | Slider | ProgressBar | Separator | Combobox | EditableCombobox |
+                    RadioButtons | DateTimePicker | MultilineEntry | Form | Grid |
+                    FontButton | ColorButton
 
   class Error < Exception
   end
@@ -54,6 +57,34 @@ module UI
   def self.message_box(parent : Window, title : String, description : String)
     LibUI.msg_box(parent, title, description)
   end
+
+  def self.message_box_error(parent : Window, title : String, description : String)
+    LibUI.msg_box_error(parent, title, description)
+  end
+
+  def self.open_file(parent : Window) : String?
+    ptr = LibUI.open_file(parent)
+    return nil if ptr.null?
+    str = String.new(ptr)
+    LibUI.free_text(ptr)
+    str
+  end
+
+  def self.open_folder(parent : Window) : String?
+    ptr = LibUI.open_folder(parent)
+    return nil if ptr.null?
+    str = String.new(ptr)
+    LibUI.free_text(ptr)
+    str
+  end
+
+  def self.save_file(parent : Window) : String?
+    ptr = LibUI.save_file(parent)
+    return nil if ptr.null?
+    str = String.new(ptr)
+    LibUI.free_text(ptr)
+    str
+  end
 end
 
 require "./ui/control"
@@ -75,3 +106,7 @@ require "./ui/radio_buttons"
 require "./ui/date_time_picker"
 require "./ui/multiline_entry"
 require "./ui/menu"
+require "./ui/form"
+require "./ui/grid"
+require "./ui/font_button"
+require "./ui/color_button"
