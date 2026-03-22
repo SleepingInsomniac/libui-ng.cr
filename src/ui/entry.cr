@@ -9,13 +9,14 @@ module UI
     getter mode : Mode
 
     def initialize(@pointer)
+      @mode = Mode::Text
     end
 
-    def initialize(@mode = Mode::Text)
+    def initialize(@mode : Mode = Mode::Text)
       case @mode
-      when Password
+      when Mode::Password
         @pointer = LibUI.new_password_entry
-      when Search
+      when Mode::Search
         @pointer = LibUI.new_search_entry
       else
         @pointer = LibUI.new_entry

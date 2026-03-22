@@ -16,7 +16,7 @@ module UI
     end
 
     def child=(value : Control)
-      LibUI.group_set_child(self, value)
+      LibUI.group_set_child(self, value.as_control)
     end
 
     def margined?
