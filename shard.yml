@@ -1,0 +1,9 @@
+name: ui
+version: 0.1.0
+
+authors:
+  - Alex Clink <alexclink@gmail.com>
+
+crystal: '>= 1.19.1'
+
+license: MIT
