@@ -600,11 +600,11 @@ lib LibUI
   fun new_color_button = uiNewColorButton() : ColorButton*
 
   type Form = Void
-  fun form_append = uiFormAppend(Form*, Char*, Control*, Int) : Void
+  fun form_append = uiFormAppend(Form*, Char*, Control*, Bool) : Void
   fun form_num_children = uiFormNumChildren(Form*) : Int
   fun form_delete = uiFormDelete(Form*, Int) : Void
-  fun form_padded = uiFormPadded(Form*) : Int
-  fun form_set_padded = uiFormSetPadded(Form*, Int) : Void
+  fun form_padded = uiFormPadded(Form*) : Bool
+  fun form_set_padded = uiFormSetPadded(Form*, Bool) : Void
   fun new_form = uiNewForm() : Form*
 
   enum Align : UInt
@@ -622,10 +622,10 @@ lib LibUI
   end
 
   type Grid = Void
-  fun grid_append = uiGridAppend(Grid*, Control*, Int, Int, Int, Int, Int, UInt, Int, UInt) : Void
+  fun grid_append = uiGridAppend(Grid*, Control*, Int, Int, Int, Int, Bool, Align, Bool, Align) : Void
   fun grid_insert_at = uiGridInsertAt(Grid*, Control*, Control*, UInt, Int, Int, Int, UInt, Int, UInt) : Void
-  fun grid_padded = uiGridPadded(Grid*) : Int
-  fun grid_set_padded = uiGridSetPadded(Grid*, Int) : Void
+  fun grid_padded = uiGridPadded(Grid*) : Bool
+  fun grid_set_padded = uiGridSetPadded(Grid*, Bool) : Void
   fun new_grid = uiNewGrid() : Grid*
 
   type Image = Void
